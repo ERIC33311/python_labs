@@ -22,9 +22,7 @@ def students_from_json(path: str | Path, policy: str = "strict") -> list[dict]:
         raw_data = json.load(f)
 
     if not isinstance(raw_data, list):
-        raise ValueError(
-            f"JSON должен содержать массив объектов, получено {type(raw_data).__name__}"
-        )
+        raise ValueError(f"JSON должен содержать массив объектов, получено {type(raw_data).__name__}")
 
     valid_students: list[dict] = []
     skipped_errors: list[str] = []
@@ -53,18 +51,14 @@ def students_from_csv(path: str | Path) -> list[dict]:
     with file_path.open("r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         if reader.fieldnames != list(STUDENT_FIELDS):
-            raise ValueError(
-                f"Неверный заголовок CSV: ожидалось {list(STUDENT_FIELDS)}, получено {reader.fieldnames}"
-            )
+            raise ValueError(f"Неверный заголовок CSV: ожидалось {list(STUDENT_FIELDS)}, получено {reader.fieldnames}")
 
         for line_no, row in enumerate(reader, start=2):
             raw_gpa = row.get("gpa", "")
             try:
                 gpa_val = float(raw_gpa.strip())
             except (ValueError, AttributeError) as err:
-                raise ValueError(
-                    f"Строка {line_no}: gpa: ожидалось число, получено {raw_gpa!r}"
-                ) from err
+                raise ValueError(f"Строка {line_no}: gpa: ожидалось число, получено {raw_gpa!r}") from err
 
             record_dict = {
                 "fio": row["fio"],
